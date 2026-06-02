@@ -1,44 +1,39 @@
-# fly.toml — Fly.io deployment template.
+# fly.toml app configuration file generated for findajob-2026 on 2026-06-02T19:03:05Z
 #
-# The web "Launch an App from GitHub" flow reads this file automatically
-# (default config path = ./). The app name in the form overrides the
-# placeholder below.
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
-# CLI users: see ops/fly.toml.example for the full-comment version and
-# the deploy script at ops/fly-deploy.sh.
 
-app = "findajob"
-primary_region = "iad"
+app = 'findajob-2026'
+primary_region = 'iad'
 
 [build]
-  image = "ghcr.io/brockamer/findajob:latest"
+  image = 'ghcr.io/brockamer/findajob:latest'
 
 [env]
-  JSP_BASE = "/app/state"
-  PUID = "1000"
-  PGID = "1000"
-  TZ = "America/New_York"
+  JSP_BASE = '/app/state'
+  PGID = '1000'
+  PUID = '1000'
+  TZ = 'America/New_York'
+
+[[mounts]]
+  source = 'findajob_state'
+  destination = '/app/state'
+  initial_size = '8gb'
 
 [http_service]
-  internal_port = 8090
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    type = "http"
-    method = "GET"
-    path = "/healthz"
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "60s"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '1m0s'
+    method = 'GET'
+    path = '/healthz'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "1gb"
-
-[[mounts]]
-  source = "findajob_state"
-  destination = "/app/state"
-  initial_size = "8gb"
+  size = 'shared-cpu-1x'
+  memory = '1gb'
